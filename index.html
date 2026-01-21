@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Práctica de Verbos: Unidad 3</title>
+    <style>
+        body { font-family: sans-serif; line-height: 1.6; max-width: 800px; margin: 20px auto; padding: 20px; background-color: #f4f4f9; }
+        .container { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #2c3e50; text-align: center; }
+        .task { margin-bottom: 25px; padding: 15px; border-left: 5px solid #3498db; background: #ebf5fb; }
+        .verb-info { font-weight: bold; color: #e67e22; }
+        input[type="text"] { padding: 8px; width: 200px; border: 1px solid #ccc; border-radius: 4px; }
+        button { padding: 8px 15px; background: #27ae60; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #219150; }
+        .feedback { margin-top: 10px; font-weight: bold; }
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Práctica de Verbos: Unidad 3</h1>
+    <p>Completa las conjugaciones usando el vocabulario de salud y bienestar.</p>
+
+    <div class="task" id="task1">
+        <p>1. <strong>Presente Perfecto:</strong> Yo <span class="verb-info">(adelgazar)</span> mucho este mes.</p>
+        <input type="text" id="ans1" placeholder="Participio">
+        <button onclick="check(1, 'he adelgazado')">Revisar</button>
+        <div id="fb1" class="feedback"></div>
+    </div>
+
+    <div class="task" id="task2">
+        <p>2. <strong>Pluscuamperfecto:</strong> Antes de ir al gimnasio, el entrenador ya <span class="verb-info">(abrir - irregular)</span> la puerta.</p>
+        <input type="text" id="ans2" placeholder="Había + participio">
+        <button onclick="check(2, 'había abierto')">Revisar</button>
+        <div id="fb2" class="feedback"></div>
+    </div>
+
+    <div class="task" id="task3">
+        <p>3. <strong>Presente Perfecto de Subjuntivo:</strong> Espero que tú <span class="verb-info">(aliviar)</span> el estrés con el masaje.</p>
+        <input type="text" id="ans3" placeholder="Haya + participio">
+        <button onclick="check(3, 'hayas aliviado')">Revisar</button>
+        <div id="fb3" class="feedback"></div>
+    </div>
+
+    <div class="task" id="task4">
+        <p>4. <strong>Presente Perfecto:</strong> Nosotros <span class="verb-info">(entrenarse)</span> mucho para la carrera.</p>
+        <input type="text" id="ans4" placeholder="Pronombre + haber + part.">
+        <button onclick="check(4, 'nos hemos entrenado')">Revisar</button>
+        <div id="fb4" class="feedback"></div>
+    </div>
+
+    <div class="task" id="task5">
+        <p>5. <strong>Pluscuamperfecto:</strong> Vosotros <span class="verb-info">(consumir)</span> demasiada cafeína ayer.</p>
+        <input type="text" id="ans5" placeholder="Habíais + participio">
+        <button onclick="check(5, 'habíais consumido')">Revisar</button>
+        <div id="fb5" class="feedback"></div>
+    </div>
+
+    <div class="task" id="task6">
+        <p>6. <strong>Presente Perfecto de Subjuntivo:</strong> Es una lástima que ellos no <span class="verb-info">(hacer - irregular)</span> los ejercicios de estiramiento.</p>
+        <input type="text" id="ans6" placeholder="Hayan + participio">
+        <button onclick="check(6, 'hayan hecho')">Revisar</button>
+        <div id="fb6" class="feedback"></div>
+    </div>
+</div>
+
+<script>
+    function check(taskNum, correctAns) {
+        const userAns = document.getElementById('ans' + taskNum).value.toLowerCase().trim();
+        const feedback = document.getElementById('fb' + taskNum);
+        
+        if (userAns === correctAns) {
+            feedback.textContent = "¡Correcto!";
+            feedback.className = "feedback correct";
+        } else {
+            feedback.textContent = "Incorrecto. La respuesta es: " + correctAns;
+            feedback.className = "feedback incorrect";
+        }
+    }
+</script>
+
+</body>
+</html>
